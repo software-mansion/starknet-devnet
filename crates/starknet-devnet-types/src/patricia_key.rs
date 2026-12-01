@@ -14,7 +14,7 @@ pub(crate) const PATRICIA_KEY_ZERO: PatriciaKey = PatriciaKey(Felt::ZERO);
 
 impl PatriciaKey {
     pub fn new(felt: Felt) -> DevnetResult<Self> {
-        if Felt::from_hex_unchecked(PATRICIA_KEY_UPPER_BOUND) < felt {
+        if felt >= Felt::from_hex_unchecked(PATRICIA_KEY_UPPER_BOUND) {
             return Err(Error::StarknetApiError(starknet_api::StarknetApiError::OutOfRange {
                 string: format!("[0x0, {PATRICIA_KEY_UPPER_BOUND})"),
             }));
@@ -26,7 +26,7 @@ impl PatriciaKey {
     /// Safety: `felt` must be in [0x0, PATRICIA_KEY_UPPER_BOUND).
     pub(crate) fn new_unchecked(felt: Felt) -> Self {
         debug_assert!(
-            Felt::from_hex_unchecked(PATRICIA_KEY_UPPER_BOUND) >= felt,
+            felt < Felt::from_hex_unchecked(PATRICIA_KEY_UPPER_BOUND),
             "PatriciaKey out of range"
         );
         Self(felt)
@@ -85,6 +85,9 @@ pub type StorageKey = PatriciaKey;
 
 #[cfg(test)]
 mod tests {
+    use starknet_api::core::PATRICIA_KEY_UPPER_BOUND;
+    use starknet_rs_core::types::Felt;
+
     use super::PatriciaKey;
     use crate::felt::felt_from_prefixed_hex;
 
@@ -99,6 +102,14 @@ mod tests {
             )
             .is_ok()
         );
+    }
+
+    #[test]
+    fn patricia_key_equal_to_upper_bound_should_return_error() {
+        // The valid range is [0x0, PATRICIA_KEY_UPPER_BOUND), i.e. the bound itself is excluded.
+        let upper_bound = Felt::from_hex_unchecked(PATRICIA_KEY_UPPER_BOUND);
+        assert!(PatriciaKey::new(upper_bound).is_err());
+        assert!(starknet_api::core::PatriciaKey::try_from(upper_bound).is_err());
     }
 
     #[test]
