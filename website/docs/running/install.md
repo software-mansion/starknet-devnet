@@ -16,7 +16,7 @@ Installing an executable binary is achievable with `cargo install` via [crates.i
 
 ### Remove Pythonic Devnet
 
-If in the past you installed [Pythonic Devnet](https://github.com/starknet-io/starknet-devnet), be sure to remove it to avoid name collision of the old and the new executable - if by no other means, then by `rm $(which starknet-devnet)`.
+If in the past you installed [Pythonic Devnet](https://github.com/0xSpaceShard/starknet-devnet-deprecated), be sure to remove it to avoid name collision of the old and the new executable - if by no other means, then by `rm $(which starknet-devnet)`.
 
 ### Install from crates.io
 
