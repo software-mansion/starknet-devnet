@@ -14,12 +14,12 @@ panic = "unwind"
 [workspace.package]
 authors = ["starknet-io"]
 edition = "2024"
-repository = "https://github.com/starknet-io/starknet-devnet"
+repository = "https://github.com/software-mansion/starknet-devnet"
 license-file = "LICENSE"
-homepage = "https://starknet-io.github.io/starknet-devnet"
+homepage = "https://docs.swmansion.com/starknet-devnet"
 description = "A local testnet for Starknet"
 readme = "README.md"
-documentation = "https://starknet-io.github.io/starknet-devnet/docs/intro"
+documentation = "https://docs.swmansion.com/starknet-devnet/docs/intro"
 
 exclude = [".github/**", ".devcontainer/**", ".circleci/**"]
 
