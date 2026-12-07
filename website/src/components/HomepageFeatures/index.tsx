@@ -42,7 +42,7 @@ const FeatureList: FeatureItem[] = [
       <>
         Unlike its{' '}
         <a
-          href="https:/starknet-io.github.io/starknet-devnet/"
+          href="https://github.com/0xSpaceShard/starknet-devnet-deprecated"
           target="_blank"
           rel="noopener noreferrer"
         >

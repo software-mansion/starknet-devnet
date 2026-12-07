@@ -1,6 +1,6 @@
 <!-- logo / title -->
 <p align="center" style="margin-bottom: 0px !important">
-  <img width="200" src="https://starknet-io.github.io/starknet-devnet/img/devnet-logo.png" alt="Devnet-RS" align="center">
+  <img width="200" src="https://docs.swmansion.com/starknet-devnet/img/devnet-logo.png" alt="Devnet-RS" align="center">
 </p>
 
 <h1 align="center" style="margin-top: 12px !important">Starknet Devnet RS</h1>
@@ -21,18 +21,18 @@ A local testnet for Starknet... in Rust!
 
 ## Features
 
-- [Forking](https://starknet-io.github.io/starknet-devnet/docs/forking) - interact with contracts deployed on mainnet or testnet
-- [Account impersonation](https://starknet-io.github.io/starknet-devnet/docs/account-impersonation)
-- [L1-L2 interaction](https://starknet-io.github.io/starknet-devnet/docs/postman)
-- [Predeployed contracts](https://starknet-io.github.io/starknet-devnet/docs/predeployed) - accounts, tokens etc.
-- [Block manipulations](https://starknet-io.github.io/starknet-devnet/docs/blocks) - creation, abortion etc.
-- [Time manipulations](https://starknet-io.github.io/starknet-devnet/docs/starknet-time/)
-- [Snapshots, dump, load, restart state](https://starknet-io.github.io/starknet-devnet/docs/dump-load-restart)
-- [Configurable according to your needs](https://starknet-io.github.io/starknet-devnet/docs/running/cli)
+- [Forking](https://docs.swmansion.com/starknet-devnet/docs/forking) - interact with contracts deployed on mainnet or testnet
+- [Account impersonation](https://docs.swmansion.com/starknet-devnet/docs/account-impersonation)
+- [L1-L2 interaction](https://docs.swmansion.com/starknet-devnet/docs/postman)
+- [Predeployed contracts](https://docs.swmansion.com/starknet-devnet/docs/predeployed) - accounts, tokens etc.
+- [Block manipulations](https://docs.swmansion.com/starknet-devnet/docs/blocks) - creation, abortion etc.
+- [Time manipulations](https://docs.swmansion.com/starknet-devnet/docs/starknet-time)
+- [Snapshots, dump, load, restart state](https://docs.swmansion.com/starknet-devnet/docs/dump-load-restart)
+- [Configurable according to your needs](https://docs.swmansion.com/starknet-devnet/docs/running/cli)
 
 ## 🌐 Documentation
 
-Find the official documentation [here](https://starknet-io.github.io/starknet-devnet/).
+Find the official documentation [here](https://docs.swmansion.com/starknet-devnet/).
 
 ## cairo_native execution (feature flag)
 
