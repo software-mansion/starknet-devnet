@@ -138,12 +138,12 @@ pub mod hex_string {
             }
 
             let json_str =
-                r#"{"data": "0x800000000000000000000000000000000000000000000000000000000000000"}"#;
+                r#"{"data": "0x7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}"#;
             let data = serde_json::from_str::<TestDeserialization>(json_str).unwrap();
             assert!(
                 data.data.to_felt()
                     == felt_from_prefixed_hex(
-                        "0x800000000000000000000000000000000000000000000000000000000000000"
+                        "0x7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
                     )
                     .unwrap()
             )
@@ -158,9 +158,12 @@ pub mod hex_string {
                 data: PatriciaKey,
             }
 
-            let json_str =
-                r#"{"data": "0x800000000000000000000000000000000000000000000000000000000000001"}"#;
-            assert!(serde_json::from_str::<TestDeserialization>(json_str).is_err())
+            for json_str in [
+                r#"{"data": "0x800000000000000000000000000000000000000000000000000000000000000"}"#,
+                r#"{"data": "0x800000000000000000000000000000000000000000000000000000000000001"}"#,
+            ] {
+                assert!(serde_json::from_str::<TestDeserialization>(json_str).is_err())
+            }
         }
 
         #[test]
