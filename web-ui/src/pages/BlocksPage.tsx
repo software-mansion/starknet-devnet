@@ -125,9 +125,12 @@ export default function BlocksPage() {
     return () => obs.disconnect();
   }, [handleIntersect]);
 
-  useEffect(() => {
+  // Reset pagination whenever a new block arrives
+  const [prevLatestBlockNum, setPrevLatestBlockNum] = useState(latestBlockNum);
+  if (latestBlockNum !== prevLatestBlockNum) {
+    setPrevLatestBlockNum(latestBlockNum);
     setLoadedCount(CHUNK_SIZE);
-  }, [latestBlockNum]);
+  }
 
   const hasMore = loadedCount < allBlockNums.length;
 

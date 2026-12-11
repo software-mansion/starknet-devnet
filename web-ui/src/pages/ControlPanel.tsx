@@ -174,7 +174,7 @@ export default function ControlPanel() {
 
   const [abortBlock, setAbortBlock] = useState('');
   const [acceptBlock, setAcceptBlock] = useState('');
-  const [setTimeVal, setSetTimeVal] = useState(Math.floor(Date.now() / 1000).toString());
+  const [setTimeVal, setSetTimeVal] = useState(() => Math.floor(Date.now() / 1000).toString());
   const [setTimeGen, setSetTimeGen] = useState(true);
   const [increaseTimeVal, setIncreaseTimeVal] = useState('60');
   const [gasWei, setGasWei] = useState('100');
