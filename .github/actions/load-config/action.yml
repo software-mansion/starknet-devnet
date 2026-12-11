@@ -10,10 +10,10 @@ outputs:
     value: 'nightly-2026-12-08'
   node_lts_version:
     description: 'Node.js LTS version to use (major only — picks latest minor)'
-    value: '24'
+    value: '26'
   npm_version:
     description: 'npm version to install globally after setup-node'
-    value: '11'
+    value: '12'
   docker_registry:
     description: 'Docker registry to use'
     value: 'docker.io'
