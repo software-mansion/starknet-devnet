@@ -125,6 +125,9 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          # v2 denies all Cargo warnings by default, including future-incompat notes about
+          # dependencies (e.g. proc-macro-error2); clippy enforces -Dwarnings on our code.
+          build-warnings: allow
           components: clippy
 
       - name: Verify lockfile
@@ -167,6 +170,9 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          # v2 denies all Cargo warnings by default, including future-incompat notes about
+          # dependencies (e.g. proc-macro-error2); clippy enforces -Dwarnings on our code.
+          build-warnings: allow
 
       - name: Cache cargo registry & build artifacts
         uses: Swatinem/rust-cache@v2
