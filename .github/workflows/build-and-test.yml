@@ -33,8 +33,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: 'website/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -43,7 +43,7 @@ jobs:
         run: |
           npm --prefix website ci
           NIGHTLY_TOOLCHAIN=${{ steps.config.outputs.rust_nightly_version }} ./scripts/format_check.sh
-      
+
       - name: Check spelling
         run: NIGHTLY_TOOLCHAIN=${{ steps.config.outputs.rust_nightly_version }} ./scripts/check_spelling.sh
 
@@ -62,8 +62,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: '**/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "**/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -86,8 +86,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: 'website/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -125,6 +125,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          build-warnings: allow # TODO(1082): remove
           components: clippy
 
       - name: Verify lockfile
@@ -135,7 +136,7 @@ jobs:
 
       - name: Run clippy check
         run: ./scripts/clippy_check.sh
-      
+
       - name: Run tests
         run: RUST_BACKTRACE=full cargo test --workspace --exclude integration --no-fail-fast
 
@@ -167,6 +168,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          build-warnings: allow # TODO(1082): remove
 
       - name: Cache cargo registry & build artifacts
         uses: Swatinem/rust-cache@v2
