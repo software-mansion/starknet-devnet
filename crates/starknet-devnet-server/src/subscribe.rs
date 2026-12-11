@@ -45,7 +45,7 @@ impl SocketCollection {
     }
 
     pub fn notify_subscribers(&self, notifications: &[NotificationData]) {
-        for (_, socket_context) in self.sockets.iter() {
+        for socket_context in self.sockets.values() {
             for notification in notifications {
                 socket_context.notify_subscribers(notification);
             }
