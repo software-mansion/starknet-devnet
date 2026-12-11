@@ -17,5 +17,7 @@ mod utils;
 #[cfg(feature = "test_utils")]
 pub mod utils;
 
+// Only needed to enable vendored OpenSSL for reqwest when building in Docker.
 pub use blocks::StarknetBlock;
 pub use cairo_lang_starknet_classes::casm_contract_class::CasmContractClass;
+use openssl as _;
