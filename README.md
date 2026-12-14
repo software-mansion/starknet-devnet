@@ -45,10 +45,10 @@ When enabled, startup logs include `cairo_native enabled: blockifier will use na
 
 ## starknet-devnet-js
 
-Simplify the installation, spawning and usage of Devnet in your tests by relying on the official JavaScript wrapper. Read more [here](https://github.com/starknet-io/starknet-devnet-js).
+Simplify the installation, spawning and usage of Devnet in your tests by relying on the official JavaScript wrapper. Read more [here](https://github.com/software-mansion/starknet-devnet-js).
 
 ## ✏️ Contributing
 
-We ❤️ and encourage all contributions and thank all the [contributors](https://github.com/starknet-io/starknet-devnet/graphs/contributors)!
+We ❤️ and encourage all contributions and thank all the [contributors](https://github.com/software-mansion/starknet-devnet/graphs/contributors)!
 
 Start with the [contribution guide](.github/CONTRIBUTING.md). Contributors using coding agents should also follow the repository [agent guide](AGENTS.md), which describes the toolchain, generated assets, and validation commands. Run focused checks and affected test modules while developing. `./scripts/verify.sh` provides broader local validation; automated contributors should follow the focused-check guidance in `AGENTS.md`.
