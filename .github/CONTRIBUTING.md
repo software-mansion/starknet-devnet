@@ -48,7 +48,7 @@ The repository's `scripts/` directory contains the supported development command
 - Rust stable is pinned in `rust-toolchain.toml`. Formatting and spelling additionally require the pinned nightly toolchain:
 
   ```
-  $ rustup toolchain install nightly-2026-04-10 --component rustfmt
+  $ rustup toolchain install nightly-2026-12-08 --component rustfmt
   ```
 
 - Use Node 24 and npm 11 to match CI.
@@ -82,13 +82,13 @@ $ npm --prefix website ci && ./scripts/format.sh
 If you encounter an error like
 
 ```
-error: toolchain 'nightly-2026-04-10' is not installed
+error: toolchain 'nightly-2026-12-08' is not installed
 ```
 
 Resolve it with:
 
 ```
-$ rustup toolchain install nightly-2026-04-10 --component rustfmt
+$ rustup toolchain install nightly-2026-12-08 --component rustfmt
 ```
 
 ### Unused dependencies

@@ -2,7 +2,7 @@
 
 set -eu
 
-nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-04-10}"
+nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-12-08}"
 
 cargo +"$nightly_toolchain" fmt --all
 

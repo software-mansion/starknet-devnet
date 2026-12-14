@@ -4,10 +4,10 @@ description: 'Loads common configuration values and sets them as outputs'
 outputs:
   rust_stable_version:
     description: 'Stable Rust version to use'
-    value: '1.96.0'
+    value: '1.100.1'
   rust_nightly_version:
     description: 'Nightly Rust version to use'
-    value: 'nightly-2026-04-10'
+    value: 'nightly-2026-12-08'
   node_lts_version:
     description: 'Node.js LTS version to use (major only — picks latest minor)'
     value: '24'

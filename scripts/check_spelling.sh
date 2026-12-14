@@ -2,9 +2,9 @@
 
 set -euo pipefail
 
-nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-04-10}"
+nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-12-08}"
 
 # should skip if already installed
-cargo +"$nightly_toolchain" install typos-cli --version 1.43.4 --locked
+cargo +"$nightly_toolchain" install typos-cli --version 1.53.0 --locked
 
 typos && echo "No spelling errors!"

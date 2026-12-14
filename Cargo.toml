@@ -26,11 +26,11 @@ exclude = [".github/**", ".devcontainer/**", ".circleci/**"]
 keywords = ["starknet", "cairo", "testnet", "local", "server"]
 
 [workspace.lints.clippy]
-unwrap-used = "deny"
-expect-used = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
 
 [workspace.lints.rust]
-dead-code = "warn"
+dead_code = "warn"
 
 
 [workspace.dependencies]

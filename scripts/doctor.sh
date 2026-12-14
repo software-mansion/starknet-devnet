@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-04-10}"
+nightly_toolchain="${NIGHTLY_TOOLCHAIN:-nightly-2026-12-08}"
 
 command -v cargo >/dev/null || { echo "cargo is required" >&2; exit 1; }
 cargo --version

@@ -719,11 +719,11 @@ async fn test_forking_https() {
     .unwrap();
 
     fork_devnet
-            .json_rpc_client
-            // -1 to force fetching from origin
-            .get_block_with_tx_hashes(BlockId::Number(fork_block - 1))
-            .await
-            .unwrap();
+        .json_rpc_client
+        // -1 to force fetching from origin
+        .get_block_with_tx_hashes(BlockId::Number(fork_block - 1))
+        .await
+        .unwrap();
 }
 
 #[tokio::test]

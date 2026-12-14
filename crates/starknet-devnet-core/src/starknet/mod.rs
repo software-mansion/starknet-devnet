@@ -498,8 +498,9 @@ impl Starknet {
         > = new_block
             .get_transactions()
             .iter()
-            // filter map is used here, although in normal conditions unwrap should be safe. Every transaction hash that has been added to preconfirmed block should be present in transactions collection
-            // changes should be done later so this is not even possible
+            // filter map is used here, although in normal conditions unwrap should be safe. Every
+            // transaction hash that has been added to preconfirmed block should be present in
+            // transactions collection changes should be done later so this is not even possible
             .filter_map(|tx_hash| self.transactions.get_by_hash(*tx_hash))
             .map(|tx| tx.into())
             .collect();
@@ -1792,16 +1793,14 @@ impl Starknet {
             Some(l2_tx_hashes) => {
                 let mut statuses = vec![];
                 for l2_tx_hash in l2_tx_hashes {
-                    match self.transactions.get(l2_tx_hash) {
-                        Some(l2_tx) => statuses.push(L1HandlerTransactionStatus {
-                            transaction_hash: *l2_tx_hash,
-                            finality_status: l2_tx.finality_status,
-                            execution_status: l2_tx.execution_result.status(),
-                            failure_reason: l2_tx.output.revert_error.clone(),
-                        }),
-                        // should never happen due to handling in add_l1_handler_transaction
-                        None => return None,
-                    }
+                    // None should never happen due to handling in add_l1_handler_transaction
+                    let l2_tx = self.transactions.get(l2_tx_hash)?;
+                    statuses.push(L1HandlerTransactionStatus {
+                        transaction_hash: *l2_tx_hash,
+                        finality_status: l2_tx.finality_status,
+                        execution_status: l2_tx.execution_result.status(),
+                        failure_reason: l2_tx.output.revert_error.clone(),
+                    });
                 }
                 Some(statuses)
             }
