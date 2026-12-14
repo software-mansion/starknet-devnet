@@ -8,7 +8,7 @@ use starknet_types::patricia_key::{PatriciaKey, StorageKey};
 use crate::error::DevnetResult;
 
 pub mod random_number_generator {
-    use rand::{Rng, SeedableRng, rng};
+    use rand::{RngExt, SeedableRng, rng};
     use rand_mt::Mt64;
 
     pub fn generate_u32_random_number() -> u32 {

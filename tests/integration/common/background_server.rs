@@ -9,7 +9,16 @@ pub(crate) async fn get_acquired_port(
 ) -> Result<u16, anyhow::Error> {
     let pid = process.id();
     for _ in 0..max_retries {
-        if let Ok(ports) = listeners::get_ports_by_pid(pid)
+        if let Ok(all_listeners) = listeners::get_all()
+            && let ports = all_listeners
+                .into_iter()
+                .filter(|l| {
+                    l.process.pid == pid
+                        && l.protocol == listeners::Protocol::TCP
+                        && l.state == listeners::SocketState::Listen
+                })
+                .map(|l| l.socket.port())
+                .collect::<std::collections::HashSet<_>>()
             && ports.len() == 1
         {
             return Ok(ports.into_iter().next().unwrap());

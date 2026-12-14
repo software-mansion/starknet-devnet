@@ -39,7 +39,6 @@ lazy_static = { workspace = true }
 # necessary for installing reqwest in Docker
 openssl = { workspace = true }
 
-cargo-platform = { workspace = true }
 lru = { workspace = true }
 once_cell = { workspace = true }
 
@@ -57,5 +56,4 @@ cairo_native = [
 ignored = [
     # read note above
     "openssl",
-    "cargo-platform",
 ]

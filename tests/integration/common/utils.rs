@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use alloy::primitives::U256;
 use futures::{SinkExt, StreamExt, TryStreamExt};
-use rand::{Rng, rng};
+use rand::{RngExt, rng};
 use serde_json::json;
 use starknet_api::contract_class::compiled_class_hash::{HashVersion, HashableCompiledClass};
 use starknet_core::CasmContractClass;

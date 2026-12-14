@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use serde_json::{Map, Value};
 
 use super::spec_schemas::all_of_schema::AllOf;
