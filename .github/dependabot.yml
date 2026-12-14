@@ -1,0 +1,69 @@
+# Dependabot version updates.
+#
+# Dependabot alerts and security updates are enabled in the repository settings
+# (Settings → Code security).
+
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # The Starknet and Cairo stack is pinned to matching versions and bumped
+      # together by hand, usually with code changes.
+      - dependency-name: blockifier
+      - dependency-name: starknet_api
+      - dependency-name: starknet-types-core
+      - dependency-name: cairo-vm
+      - dependency-name: cairo-lang-*
+      - dependency-name: universal-sierra-compiler
+      - dependency-name: starknet-rust-*
+
+  - package-ecosystem: npm
+    directory: /web-ui
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      web-ui-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      docusaurus:
+        patterns: ["@docusaurus/*"]
+      website-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories:
+      - /
+      - /.devcontainer
+    schedule:
+      interval: monthly
+    ignore:
+      # The Rust image tracks the version in rust-toolchain.toml.
+      - dependency-name: rust
