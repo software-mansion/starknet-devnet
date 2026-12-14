@@ -7,14 +7,13 @@ import { formatTimestamp } from '@/lib/utils';
 import { REQUIRED_METHODS } from '@/lib/verify-devnet';
 import SearchBar from '@/components/SearchBar';
 import ConnectionSettings from '@/components/ConnectionSettings';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export default function Dashboard() {
   const { connected, setConnected, verified, setVerified } = useDevnet();
-  const [displayStatus, setDisplayStatus] = useState<Awaited<ReturnType<typeof devnetGetStatus>> | null>(null);
+  const [lastStatus, setLastStatus] = useState<Awaited<ReturnType<typeof devnetGetStatus>> | null>(null);
   const [showRpcEditor, setShowRpcEditor] = useState(false);
-  const [configError, setConfigError] = useState<string | null>(null);
-  const everFetchedRef = useRef(false);
+  const [everFetched, setEverFetched] = useState(false);
 
   const { data: status, error } = useQuery({
     queryKey: ['status'],
@@ -33,35 +32,36 @@ export default function Dashboard() {
   });
 
   // Validate the config: if required methods are restricted, block the UI
-  useEffect(() => {
-    if (config) {
-      const restricted = config.server_config?.restricted_methods ?? [];
-      const blocked = REQUIRED_METHODS.filter((m) => restricted.includes(m));
-      if (blocked.length > 0) {
-        setConfigError(
-          `Required methods are restricted on this instance: ${blocked.join(', ')}. Remove them from --restrict-methods to use the explorer.`,
-        );
-        setVerified(false);
-        setDisplayStatus(null);
-      } else {
-        setConfigError(null);
-        setVerified(true);
-        if (status) setDisplayStatus(status);
-      }
-    }
-  }, [config, status, setVerified]);
+  const blockedMethods = useMemo(() => {
+    if (!config) return null;
+    const restricted = config.server_config?.restricted_methods ?? [];
+    return REQUIRED_METHODS.filter((m) => restricted.includes(m));
+  }, [config]);
+  const configError =
+    blockedMethods && blockedMethods.length > 0
+      ? `Required methods are restricted on this instance: ${blockedMethods.join(', ')}. Remove them from --restrict-methods to use the explorer.`
+      : null;
 
-  // Keep the last successful status in local state so the UI never goes blank
+  useEffect(() => {
+    if (blockedMethods) setVerified(blockedMethods.length === 0);
+  }, [blockedMethods, setVerified]);
+
   useEffect(() => {
     if (status && verified) {
-      everFetchedRef.current = true;
-      setDisplayStatus(status);
       setConnected(true);
     } else if (error) {
-      everFetchedRef.current = true;
       setConnected(false);
     }
   }, [status, error, setConnected, verified]);
+
+  // Keep the last successful status in local state so the UI never goes blank
+  if (status && (verified || blockedMethods?.length === 0) && status !== lastStatus) {
+    setLastStatus(status);
+  }
+  if (!everFetched && ((status && verified) || error)) {
+    setEverFetched(true);
+  }
+  const displayStatus = configError ? null : lastStatus;
 
   const { data: latestBlock } = useQuery({
     queryKey: ['block', 'latest-hashes'],
@@ -72,7 +72,7 @@ export default function Dashboard() {
   });
 
   // Spinner only on very first load, before any fetch completes
-  if (!everFetchedRef.current) {
+  if (!everFetched) {
     return (
       <div className="flex items-center justify-center h-full">
         <Loader2 className="animate-spin text-starknet-purple" size={32} />

@@ -982,16 +982,15 @@ function arrayInnerType(type: string): string | null {
 function singleGenericInner(type: string, acceptedBaseNames: string[]): string | null {
   const marker = '::<';
   let genericStart = type.indexOf(marker);
-  let base = '';
 
   if (genericStart >= 0 && type.endsWith('>')) {
-    base = type.slice(0, genericStart);
+    const base = type.slice(0, genericStart);
     return acceptedBaseNames.includes(lastSegment(base)) ? type.slice(genericStart + marker.length, -1) : null;
   }
 
   genericStart = type.indexOf('<');
   if (genericStart >= 0 && type.endsWith('>')) {
-    base = type.slice(0, genericStart);
+    const base = type.slice(0, genericStart);
     return acceptedBaseNames.includes(lastSegment(base)) ? type.slice(genericStart + 1, -1) : null;
   }
 
