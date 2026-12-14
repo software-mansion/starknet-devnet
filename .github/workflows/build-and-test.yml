@@ -17,24 +17,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Load common configuration
         id: config
         uses: ./.github/actions/load-config
 
       - name: Set up Rust nightly
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_nightly_version }}
           components: rustfmt
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: 'website/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -43,7 +43,7 @@ jobs:
         run: |
           npm --prefix website ci
           NIGHTLY_TOOLCHAIN=${{ steps.config.outputs.rust_nightly_version }} ./scripts/format_check.sh
-      
+
       - name: Check spelling
         run: NIGHTLY_TOOLCHAIN=${{ steps.config.outputs.rust_nightly_version }} ./scripts/check_spelling.sh
 
@@ -59,11 +59,11 @@ jobs:
         uses: ./.github/actions/load-config
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: '**/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "**/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -76,18 +76,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Load common configuration
         id: config
         uses: ./.github/actions/load-config
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.config.outputs.node_lts_version }}
-          cache: 'npm'
-          cache-dependency-path: 'website/package-lock.json'
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
 
       - name: Pin npm version
         run: npm install -g npm@${{ steps.config.outputs.npm_version }}
@@ -107,7 +107,7 @@ jobs:
       LIBCLANG_PATH: /usr/lib/llvm-19/lib
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install LLVM 19 (required for cairo_native)
         run: |
@@ -122,9 +122,10 @@ jobs:
         uses: ./.github/actions/load-config
 
       - name: Set up Rust stable
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          build-warnings: allow # TODO(1082): remove
           components: clippy
 
       - name: Verify lockfile
@@ -135,7 +136,7 @@ jobs:
 
       - name: Run clippy check
         run: ./scripts/clippy_check.sh
-      
+
       - name: Run tests
         run: RUST_BACKTRACE=full cargo test --workspace --exclude integration --no-fail-fast
 
@@ -149,7 +150,7 @@ jobs:
       LIBCLANG_PATH: /usr/lib/llvm-19/lib
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install LLVM 19 (required for cairo_native)
         run: |
@@ -164,9 +165,10 @@ jobs:
         uses: ./.github/actions/load-config
 
       - name: Set up Rust stable
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ steps.config.outputs.rust_stable_version }}
+          build-warnings: allow # TODO(1082): remove
 
       - name: Cache cargo registry & build artifacts
         uses: Swatinem/rust-cache@v2
@@ -178,9 +180,9 @@ jobs:
           add-rust-environment-hash-key: "false"
 
       - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1.9.1
+        uses: foundry-rs/foundry-toolchain@v1.9.2
         with:
-          version: v1.8.6
+          version: v1.10.1
 
       - name: Build and run integration tests
         run: ./scripts/test_integration.sh
