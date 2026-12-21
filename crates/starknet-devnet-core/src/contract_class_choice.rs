@@ -1,12 +1,16 @@
 use std::str::FromStr;
 
+use once_cell::sync::OnceCell;
 use starknet_rs_core::types::Felt;
 use starknet_rs_core::utils::get_selector_from_name;
 use starknet_types::contract_class::deprecated::json_contract_class::Cairo0Json;
 use starknet_types::contract_class::{Cairo0ContractClass, ContractClass};
 use starknet_types::traits::TryHashProducer;
 
-use crate::constants::{CAIRO_0_ACCOUNT_CONTRACT, CAIRO_1_ACCOUNT_CONTRACT_SIERRA};
+use crate::constants::{
+    CAIRO_0_ACCOUNT_CONTRACT, CAIRO_0_ACCOUNT_CONTRACT_HASH, CAIRO_1_ACCOUNT_CONTRACT_SIERRA,
+    CAIRO_1_ACCOUNT_CONTRACT_SIERRA_HASH,
+};
 use crate::error::DevnetResult;
 
 #[derive(clap::ValueEnum, Debug, Clone)]
@@ -17,28 +21,32 @@ pub enum AccountContractClassChoice {
 
 impl AccountContractClassChoice {
     pub fn get_class_wrapper(&self) -> DevnetResult<AccountClassWrapper> {
-        Ok(match self {
-            AccountContractClassChoice::Cairo0 => {
+        static CAIRO_0: OnceCell<AccountClassWrapper> = OnceCell::new();
+        static CAIRO_1: OnceCell<AccountClassWrapper> = OnceCell::new();
+
+        let wrapper = match self {
+            AccountContractClassChoice::Cairo0 => CAIRO_0.get_or_try_init(|| -> DevnetResult<_> {
                 let contract_json = Cairo0Json::raw_json_from_json_str(CAIRO_0_ACCOUNT_CONTRACT)?;
                 let contract_class = Cairo0ContractClass::RawJson(contract_json);
 
-                AccountClassWrapper {
-                    class_hash: contract_class.try_generate_hash()?,
+                Ok(AccountClassWrapper {
+                    class_hash: Felt::from_hex_unchecked(CAIRO_0_ACCOUNT_CONTRACT_HASH),
                     contract_class: ContractClass::Cairo0(contract_class),
                     class_metadata: "OpenZeppelin 0.5.1",
-                }
-            }
-            AccountContractClassChoice::Cairo1 => {
+                })
+            }),
+            AccountContractClassChoice::Cairo1 => CAIRO_1.get_or_try_init(|| -> DevnetResult<_> {
                 let contract_class = ContractClass::Cairo1(
                     ContractClass::cairo_1_from_sierra_json_str(CAIRO_1_ACCOUNT_CONTRACT_SIERRA)?,
                 );
-                AccountClassWrapper {
-                    class_hash: contract_class.try_generate_hash()?,
+                Ok(AccountClassWrapper {
+                    class_hash: Felt::from_hex_unchecked(CAIRO_1_ACCOUNT_CONTRACT_SIERRA_HASH),
                     contract_class,
                     class_metadata: "OpenZeppelin 1.0.0",
-                }
-            }
-        })
+                })
+            }),
+        }?;
+        Ok(wrapper.clone())
     }
 }
 #[derive(Clone, Debug)]
@@ -89,7 +97,6 @@ impl FromStr for AccountClassWrapper {
 mod tests {
     use std::str::FromStr;
 
-    use clap::ValueEnum;
     use starknet_types::felt::felt_from_prefixed_hex;
     use starknet_types::traits::TryHashProducer;
 
@@ -101,27 +108,16 @@ mod tests {
     use crate::contract_class_choice::AccountClassWrapper;
 
     #[test]
-    fn all_methods_work_with_all_options() {
-        for implementation in AccountContractClassChoice::value_variants().iter() {
-            let AccountClassWrapper { contract_class, class_hash, class_metadata } =
-                implementation.get_class_wrapper().unwrap();
-            let generated_hash = contract_class.try_generate_hash().unwrap();
-            assert_eq!(generated_hash, class_hash);
-            assert!(class_metadata.starts_with("OpenZeppelin"));
+    fn built_in_hashes_match_embedded_artifacts() {
+        for (choice, expected_hash) in [
+            (AccountContractClassChoice::Cairo0, CAIRO_0_ACCOUNT_CONTRACT_HASH),
+            (AccountContractClassChoice::Cairo1, CAIRO_1_ACCOUNT_CONTRACT_SIERRA_HASH),
+        ] {
+            let wrapper = choice.get_class_wrapper().unwrap();
+            let expected_hash = felt_from_prefixed_hex(expected_hash).unwrap();
+            assert_eq!(wrapper.class_hash, expected_hash);
+            assert_eq!(wrapper.contract_class.try_generate_hash().unwrap(), expected_hash);
         }
-    }
-
-    #[test]
-    fn correct_hash_calculated() {
-        assert_eq!(
-            AccountContractClassChoice::Cairo0.get_class_wrapper().unwrap().class_hash,
-            felt_from_prefixed_hex(CAIRO_0_ACCOUNT_CONTRACT_HASH).unwrap()
-        );
-
-        assert_eq!(
-            AccountContractClassChoice::Cairo1.get_class_wrapper().unwrap().class_hash,
-            felt_from_prefixed_hex(CAIRO_1_ACCOUNT_CONTRACT_SIERRA_HASH).unwrap()
-        )
     }
 
     #[test]

@@ -7,16 +7,16 @@ use starknet_rs_core::types::Felt;
 use starknet_types::chain_id::ChainId;
 use starknet_types::contract_class::ContractClass;
 use starknet_types::rpc::state::Balance;
-use starknet_types::traits::TryHashProducer;
 use url::Url;
 
 use crate::constants::{
-    CAIRO_1_ACCOUNT_CONTRACT_SIERRA, DEVNET_DEFAULT_CHAIN_ID, DEVNET_DEFAULT_INITIAL_BALANCE,
-    DEVNET_DEFAULT_L1_DATA_GAS_PRICE, DEVNET_DEFAULT_L1_GAS_PRICE, DEVNET_DEFAULT_L2_GAS_PRICE,
-    DEVNET_DEFAULT_TEST_SEED, DEVNET_DEFAULT_TOTAL_ACCOUNTS, ETH_ERC20_CONTRACT_CLASS,
-    ETH_ERC20_CONTRACT_CLASS_HASH, MAXIMUM_CONTRACT_BYTECODE_SIZE, MAXIMUM_CONTRACT_CLASS_SIZE,
-    MAXIMUM_SIERRA_LENGTH, STRK_ERC20_CONTRACT_CLASS, STRK_ERC20_CONTRACT_CLASS_HASH,
+    DEVNET_DEFAULT_CHAIN_ID, DEVNET_DEFAULT_INITIAL_BALANCE, DEVNET_DEFAULT_L1_DATA_GAS_PRICE,
+    DEVNET_DEFAULT_L1_GAS_PRICE, DEVNET_DEFAULT_L2_GAS_PRICE, DEVNET_DEFAULT_TEST_SEED,
+    DEVNET_DEFAULT_TOTAL_ACCOUNTS, ETH_ERC20_CONTRACT_CLASS, ETH_ERC20_CONTRACT_CLASS_HASH,
+    MAXIMUM_CONTRACT_BYTECODE_SIZE, MAXIMUM_CONTRACT_CLASS_SIZE, MAXIMUM_SIERRA_LENGTH,
+    STRK_ERC20_CONTRACT_CLASS, STRK_ERC20_CONTRACT_CLASS_HASH,
 };
+use crate::contract_class_choice::AccountContractClassChoice;
 
 /// When Devnet writes a dump without being asked to. Dumps are otherwise produced on request.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Serialize)]
@@ -174,16 +174,12 @@ impl StarknetConfig {
 impl Default for StarknetConfig {
     fn default() -> Self {
         // unwrapping is safe here because the contract is hardcoded and we know it wont fail
-        let account_contract_class: ContractClass =
-            ContractClass::cairo_1_from_sierra_json_str(CAIRO_1_ACCOUNT_CONTRACT_SIERRA)
-                .unwrap()
-                .into();
+        let account_class = AccountContractClassChoice::Cairo1.get_class_wrapper().unwrap();
         StarknetConfig {
             seed: DEVNET_DEFAULT_TEST_SEED,
             total_accounts: DEVNET_DEFAULT_TOTAL_ACCOUNTS,
-            // same here
-            account_contract_class_hash: account_contract_class.try_generate_hash().unwrap(),
-            account_contract_class,
+            account_contract_class_hash: account_class.class_hash,
+            account_contract_class: account_class.contract_class,
             predeployed_accounts_initial_balance: DEVNET_DEFAULT_INITIAL_BALANCE.into(),
             start_time: None,
             gas_price_wei: DEVNET_DEFAULT_L1_GAS_PRICE.get().try_into().unwrap(),
