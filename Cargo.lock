@@ -8104,6 +8104,7 @@ dependencies = [
  "parking_lot 0.13.0",
  "serde",
  "serde_json",
+ "serde_json_pythonic",
  "starknet-rust-core",
  "starknet-types-core",
  "starknet_api",

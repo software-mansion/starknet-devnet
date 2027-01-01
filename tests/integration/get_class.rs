@@ -69,7 +69,7 @@ async fn test_getting_class_of_declared_cairo1_contract() {
         .await
         .unwrap();
 
-    assert_cairo1_classes_equal(&retrieved_class, &ContractClass::Sierra(contract_class)).unwrap();
+    assert_eq!(retrieved_class, ContractClass::Sierra(contract_class));
 }
 
 #[tokio::test]

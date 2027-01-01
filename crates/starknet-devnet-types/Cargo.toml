@@ -30,6 +30,7 @@ serde_json = { workspace = true, features = [
     "arbitrary_precision",
     "preserve_order",
 ] }
+serde_json_pythonic = { workspace = true }
 num-bigint = { workspace = true }
 bigdecimal = { workspace = true }
 usc = { workspace = true }

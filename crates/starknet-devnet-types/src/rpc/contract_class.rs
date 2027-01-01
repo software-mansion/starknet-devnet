@@ -276,7 +276,9 @@ fn convert_to_entry_points_v0(
 fn convert_sierra_to_codegen(
     contract_class: &SierraContractClass,
 ) -> DevnetResult<CodegenSierraContractClass> {
-    let abi = serde_json::to_string(&contract_class.abi).map_err(JsonError::SerdeJsonError)?;
+    // The class hash covers the ABI string, so its format has to be the one used for hashing
+    let abi = serde_json_pythonic::to_string_pythonic(&contract_class.abi)
+        .map_err(|err| JsonError::Custom { msg: err.to_string() })?;
     let sierra_program = contract_class
         .sierra_program
         .iter()
@@ -382,8 +384,8 @@ mod tests {
         ContractClassAbiEntryWithType, DeprecatedContractClass,
     };
     use crate::contract_class::{
-        Cairo0ContractClass, ContractClass, convert_codegen_to_blockifier_compiled_class,
-        convert_sierra_to_codegen,
+        Cairo0ContractClass, ContractClass, compute_sierra_class_hash,
+        convert_codegen_to_blockifier_compiled_class, convert_sierra_to_codegen,
     };
     use crate::error::{ConversionError, Error};
     use crate::felt::felt_from_prefixed_hex;
@@ -419,7 +421,8 @@ mod tests {
         let contract_class: SierraContractClass =
             deserialize_to_sierra_contract_class(&mut deserializer).unwrap();
 
-        convert_sierra_to_codegen(&contract_class).unwrap();
+        let codegen_class = convert_sierra_to_codegen(&contract_class).unwrap();
+        assert_eq!(codegen_class.class_hash(), compute_sierra_class_hash(&contract_class).unwrap());
     }
 
     #[test]
