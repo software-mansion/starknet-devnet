@@ -368,7 +368,21 @@ pub struct EventFilter {
     pub address: Option<Vec<ContractAddress>>,
     pub keys: Option<Vec<Vec<Felt>>>,
     pub continuation_token: Option<String>,
+    #[serde(deserialize_with = "deserialize_chunk_size")]
     pub chunk_size: u64,
+}
+
+/// The spec requires `chunk_size >= 1`. A zero chunk size would never return an event but would
+/// keep returning a continuation token, so clients paginating through the events would never stop.
+fn deserialize_chunk_size<'de, D>(deserializer: D) -> Result<u64, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let chunk_size = u64::deserialize(deserializer)?;
+    if chunk_size == 0 {
+        return Err(serde::de::Error::custom("chunk_size must be at least 1"));
+    }
+    Ok(chunk_size)
 }
 
 #[derive(Debug, Clone, Serialize)]
