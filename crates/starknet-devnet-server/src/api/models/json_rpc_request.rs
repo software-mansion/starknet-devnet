@@ -889,6 +889,11 @@ mod requests_tests {
             json_str.replace(r#""chunk_size": 1,"#, "").as_str(),
             "missing field `chunk_size`",
         );
+
+        assert_deserialization_fails(
+            json_str.replace(r#""chunk_size": 1,"#, r#""chunk_size": 0,"#).as_str(),
+            "chunk_size must be at least 1",
+        );
     }
 
     #[test]
